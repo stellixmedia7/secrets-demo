@@ -1,0 +1,14 @@
+name: Show Config
+on:
+  workflow_dispatch:
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print config
+        env:
+          GREETING: ${{ vars.GREETING }}
+          API_TOKEN: ${{ secrets.API_TOKEN }}
+        run: |
+          echo "$GREETING"
+          echo "$API_TOKEN"
